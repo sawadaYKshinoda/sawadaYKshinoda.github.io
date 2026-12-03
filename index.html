@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>おけいこ — 茶道検定 稽古帳</title>
+<meta name="description" content="茶道文化検定の学習用に作った、読んで覚える問題集です。">
+<meta name="theme-color" content="#EDEBE2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151814" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="おけいこ">
+<link rel="icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+
+<style>
+  :root{
+    --paper:        #EDEBE2;
+    --paper-raised: #F7F5EF;
+    --paper-sunk:   #E3E0D5;
+    --sumi:         #1F2321;
+    --sumi-soft:    #545C56;
+    --sumi-faint:   #858C83;
+    --rule:         #CFCCBF;
+    --matsuba:      #3E5C3A;
+    --matsuba-tint: #E0E6DA;
+    --on-accent:    #F7F5EF;
+    --shu:          #B24232;
+    --shu-tint:     #F0DED9;
+    --shadow:       0 1px 2px rgba(31,35,33,.06), 0 8px 24px -12px rgba(31,35,33,.18);
+
+    --f-disp: "Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", serif;
+    --f-body: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --paper:        #151814;
+      --paper-raised: #1E221C;
+      --paper-sunk:   #101310;
+      --sumi:         #E7E5DA;
+      --sumi-soft:    #A8B0A4;
+      --sumi-faint:   #737A71;
+      --rule:         #343A31;
+      --matsuba:      #9CBB8A;
+      --matsuba-tint: #262E22;
+      --on-accent:    #12150F;
+      --shu:          #DE8571;
+      --shu-tint:     #33221E;
+      --shadow:       0 1px 2px rgba(0,0,0,.4), 0 10px 30px -14px rgba(0,0,0,.7);
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:        #151814;
+    --paper-raised: #1E221C;
+    --paper-sunk:   #101310;
+    --sumi:         #E7E5DA;
+    --sumi-soft:    #A8B0A4;
+    --sumi-faint:   #737A71;
+    --rule:         #343A31;
+    --matsuba:      #9CBB8A;
+    --matsuba-tint: #262E22;
+    --on-accent:    #12150F;
+    --shu:          #DE8571;
+    --shu-tint:     #33221E;
+    --shadow:       0 1px 2px rgba(0,0,0,.4), 0 10px 30px -14px rgba(0,0,0,.7);
+  }
+
+  *{ box-sizing:border-box; }
+  body{
+    margin:0; background:var(--paper); color:var(--sumi);
+    font-family:var(--f-body); font-size:16px; line-height:1.85;
+    -webkit-font-smoothing:antialiased; -webkit-text-size-adjust:100%;
+  }
+  body::before{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:0; opacity:.5;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .wrap{ position:relative; z-index:1; max-width:680px; margin:0 auto;
+    padding:0 16px calc(64px + env(safe-area-inset-bottom)); }
+  button{ font-family:inherit; font-size:inherit; color:inherit; cursor:pointer; background:none; border:none; }
+  :focus-visible{ outline:2px solid var(--matsuba); outline-offset:3px; }
+  [hidden]{ display:none !important; }
+
+  /* ── 表題 ── */
+  .top{ display:flex; align-items:center; justify-content:space-between; gap:12px;
+    padding:calc(26px + env(safe-area-inset-top)) 0 18px; }
+  .brand{ display:flex; align-items:center; gap:12px; }
+  .brush{ width:3px; height:44px; border-radius:2px; flex:none;
+    background:linear-gradient(to bottom, var(--matsuba), var(--matsuba) 62%, transparent); }
+  h1{ font-family:var(--f-disp); font-weight:700; font-size:22px; margin:0; letter-spacing:.14em; line-height:1.3; }
+  .sub{ margin:2px 0 0; font-size:11.5px; color:var(--sumi-soft); letter-spacing:.2em; }
+  .rec-btn{ padding:8px 16px; border:1px solid var(--rule); border-radius:2px; font-size:13px;
+    letter-spacing:.18em; color:var(--sumi-soft); background:var(--paper-raised); }
+  .rec-btn:hover{ border-color:var(--sumi-soft); color:var(--sumi); }
+
+  /* ── 分野 ── */
+  .cats{ display:flex; gap:7px; overflow-x:auto; padding:0 0 14px; scrollbar-width:none; }
+  .cats::-webkit-scrollbar{ display:none; }
+  .chip{ flex:none; white-space:nowrap; padding:7px 13px; border:1px solid var(--rule); border-radius:2px;
+    background:var(--paper); color:var(--sumi-soft); font-size:13px; letter-spacing:.06em;
+    transition:background .18s, color .18s, border-color .18s; }
+  .chip:hover{ border-color:var(--matsuba); color:var(--sumi); }
+  .chip[aria-pressed="true"]{ background:var(--matsuba); border-color:var(--matsuba); color:var(--on-accent); font-weight:500; }
+  .chip small{ font-size:11px; opacity:.75; margin-left:4px; font-variant-numeric:tabular-nums; }
+
+  /* ── 問い ── */
+  .panel{ background:var(--paper-raised); border:1px solid var(--rule); border-radius:3px;
+    box-shadow:var(--shadow); padding:22px 20px; }
+  .meta{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;
+    font-size:11.5px; letter-spacing:.18em; }
+  .tag{ color:var(--matsuba); border:1px solid var(--matsuba); padding:1px 8px; border-radius:2px; }
+  .seen{ color:var(--sumi-faint); }
+  .seen.ng{ color:var(--shu); }
+  .q{ font-family:var(--f-disp); font-size:19px; font-weight:500; line-height:2.05; margin:0 0 20px; }
+  /* 否定語には傍点 */
+  .neg{ font-style:normal; color:var(--shu);
+    -webkit-text-emphasis:filled sesame; text-emphasis:filled sesame;
+    -webkit-text-emphasis-color:var(--shu); text-emphasis-color:var(--shu);
+    -webkit-text-emphasis-position:over right; text-emphasis-position:over right; }
+
+  .choices{ display:flex; flex-direction:column; gap:8px; }
+  .ch{ display:flex; align-items:center; gap:12px; text-align:left; width:100%; min-height:52px;
+    padding:10px 14px; border:1px solid var(--rule); border-radius:2px; background:var(--paper);
+    line-height:1.6; transition:border-color .16s, background .16s; }
+  .ch:hover:not(:disabled){ border-color:var(--matsuba); background:var(--matsuba-tint); }
+  .ch:disabled{ cursor:default; }
+  .ch .k{ font-family:var(--f-disp); font-size:13px; color:var(--sumi-faint); border:1px solid var(--rule);
+    width:24px; height:24px; flex:none; border-radius:50%; display:grid; place-items:center; }
+  .ch.ok{ border-color:var(--matsuba); background:var(--matsuba-tint); }
+  .ch.ok .k{ border-color:var(--matsuba); color:var(--matsuba); }
+  .ch.ng{ border-color:var(--shu); background:var(--shu-tint); }
+  .ch.ng .k{ border-color:var(--shu); color:var(--shu); }
+  .ch.dim{ opacity:.45; }
+
+  .answer{ margin-top:22px; padding-top:20px; border-top:1px solid var(--rule); scroll-margin-top:12px; }
+  .vmark{ font-family:var(--f-disp); font-size:15px; letter-spacing:.16em; margin:0 0 12px; }
+  .vmark.ok{ color:var(--matsuba); }
+  .vmark.ng{ color:var(--shu); }
+  .vmark span{ letter-spacing:.04em; color:var(--sumi-soft); font-family:var(--f-body); font-size:13.5px; margin-left:6px; }
+  .expl{ display:flex; flex-direction:column; gap:12px; margin-bottom:22px; }
+  .expl p{ margin:0; font-size:15.5px; line-height:1.95; color:var(--sumi-soft); }
+  .expl b{ color:var(--sumi); font-weight:500; }
+
+  .go{ width:100%; padding:15px; background:var(--sumi); color:var(--paper-raised); border-radius:2px;
+    font-family:var(--f-disp); font-size:16px; letter-spacing:.26em; font-weight:500; transition:opacity .18s; }
+  .go:hover{ opacity:.86; }
+  .foot-stat{ text-align:center; font-size:12px; color:var(--sumi-faint); letter-spacing:.1em;
+    margin:16px 0 0; font-variant-numeric:tabular-nums; }
+
+  /* ── 記録 ── */
+  .stack{ display:flex; flex-direction:column; gap:18px; }
+  .label{ font-size:11px; letter-spacing:.24em; color:var(--sumi-faint); margin:0 0 14px; font-weight:500; }
+  .ensoWrap{ position:relative; width:min(210px,58vw); margin:0 auto; }
+  .enso{ display:block; width:100%; height:auto; }
+  .enso circle{ fill:none; stroke-width:5; stroke-linecap:round; transform:rotate(-96deg); transform-origin:50% 50%; }
+  .score{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  .pct{ font-family:var(--f-disp); font-size:42px; line-height:1; font-variant-numeric:tabular-nums; }
+  .pct em{ font-style:normal; font-size:18px; color:var(--sumi-soft); margin-left:2px; }
+  .raw{ font-size:12px; color:var(--sumi-faint); letter-spacing:.1em; margin-top:8px; }
+  .summary{ text-align:center; font-size:13.5px; color:var(--sumi-soft); margin:16px 0 0; }
+  .brk{ display:flex; flex-direction:column; gap:12px; }
+  .brk div{ display:grid; grid-template-columns:78px 1fr 64px; align-items:center; gap:10px; font-size:13px; }
+  .track{ height:6px; background:var(--paper-sunk); border-radius:3px; overflow:hidden; }
+  .track i{ display:block; height:100%; background:var(--matsuba); border-radius:3px; }
+  .num{ text-align:right; color:var(--sumi-soft); font-family:var(--f-disp); font-variant-numeric:tabular-nums; font-size:12.5px; }
+  .row{ display:flex; flex-wrap:wrap; gap:8px; }
+  .ghost{ padding:12px 18px; border:1px solid var(--rule); border-radius:2px; color:var(--sumi-soft);
+    letter-spacing:.12em; font-size:14px; background:var(--paper-raised); }
+  .ghost:hover{ border-color:var(--sumi-soft); color:var(--sumi); }
+  .ghost.danger{ color:var(--shu); }
+  .ghost.armed{ border-color:var(--shu); background:var(--shu-tint); }
+
+  footer{ margin-top:40px; padding-top:16px; border-top:1px solid var(--rule);
+    font-size:11px; color:var(--sumi-faint); line-height:1.9; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:.001ms !important; transition-duration:.001ms !important; scroll-behavior:auto !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <span class="brush" aria-hidden="true"></span>
+      <div><h1>茶道検定 稽古帳</h1><p class="sub">三級　読んで覚える</p></div>
+    </div>
+    <button class="rec-btn" id="openRec">記録</button>
+  </header>
+
+  <section id="play">
+    <nav class="cats" id="cats" aria-label="分野"></nav>
+    <article class="panel">
+      <div class="meta"><span class="tag" id="tagCat"></span><span class="seen" id="seen"></span></div>
+      <p class="q" id="qText"></p>
+      <div class="choices" id="choices"></div>
+      <div class="answer" id="answer" hidden>
+        <p class="vmark" id="vmark"></p>
+        <div class="expl" id="expl"></div>
+        <button class="go" id="next">次の問いへ</button>
+      </div>
+    </article>
+    <p class="foot-stat" id="stat"></p>
+  </section>
+
+  <section id="rec" class="stack" hidden>
+    <div class="panel">
+      <div class="ensoWrap">
+        <svg class="enso" viewBox="0 0 200 200" aria-hidden="true"><circle id="ensoCircle" cx="100" cy="100" r="82"></circle></svg>
+        <div class="score"><div class="pct"><span id="pctNum">0</span><em>％</em></div><div class="raw" id="rawNum"></div></div>
+      </div>
+      <p class="summary" id="summary"></p>
+    </div>
+    <div class="panel">
+      <p class="label">分野ごとの正答率</p>
+      <div class="brk" id="brk"></div>
+    </div>
+    <div class="row">
+      <button class="ghost" id="closeRec">稽古に戻る</button>
+      <button class="ghost danger" id="reset">記録を消す</button>
+    </div>
+  </section>
+
+  <footer>
+    茶道文化検定の学習用に作った非公式の問題集です。問題文と解説はこの稽古帳のために書き起こしたもので、内容は公式テキストと照らし合わせながら順次確かめています。
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  const CATS = ["茶のこころ","茶の歴史","茶事・茶会","茶道具","茶室・露地"];
+
+  // q の中の [[ ]] は否定語（傍点で強調）
+  const Q = [
+  {id:"kokoro-01", cat:"茶のこころ",
+   q:"二十四節気のうち、冬に[[属さない]]ものはどれですか。",
+   c:["立冬","小雪","大寒","穀雨"], a:3,
+   e:["<b>穀雨（こくう）</b>は春の最後の節気で、4月20日頃にあたります。",
+      "二十四節気は、1年を24に分けて季節に名前を付けたもので、春夏秋冬に6つずつあります。冬は<b>立冬・小雪・大雪・冬至・小寒・大寒</b>の6つです。",
+      "穀雨は「穀物を育てる雨」という意味です。この時期に伸びた新芽を摘むのが、立春から数えて88日目の<b>八十八夜</b>（5月2日頃）。茶摘みの歌で知られる日です。",
+      "茶の湯の暦とも関係があります。<b>炉開きは11月、ちょうど立冬の頃</b>です。節気を覚えるときは、茶の一年と結びつけると忘れにくくなります。"]},
+
+  {id:"kokoro-02", cat:"茶のこころ",
+   q:"旧暦の月の名で「水無月（みなづき）」は何月のことですか。",
+   c:["五月","六月","七月","八月"], a:1,
+   e:["<b>水無月は旧暦の六月</b>。いまの暦では七月頃にあたり、暑さが本格的になる時期です。",
+      "「水が無い月」と読みたくなりますが、この「無」は「の」にあたる古い言葉で、<b>「水の月」</b>、つまり田に水を張る月だという説がよく知られています。十月の<b>神無月</b>にも「神の月」とする説があります。",
+      "京都では六月三十日の<b>夏越の祓（なごしのはらえ）</b>に、「水無月」という和菓子を食べる習わしがあります。白いういろうに小豆をのせた三角形のお菓子で、三角は暑気払いの氷、小豆は厄除けを表すといわれます。",
+      "茶席では、掛物や菓子の銘に月の異名がよく使われます。<b>睦月・如月・弥生・卯月・皐月・水無月・文月・葉月・長月・神無月・霜月・師走</b>。十二か月をひと息に言えるようにしておくと役に立ちます。"]},
+
+  {id:"rekishi-01", cat:"茶の歴史",
+   q:"唐の時代に陸羽（りくう）が著した、茶についての最も古い専門書はどれですか。",
+   c:["『茶経』","『喫茶養生記』","『茶録』","『大観茶論』"], a:0,
+   e:["<b>『茶経（ちゃきょう）』</b>は八世紀、唐の陸羽がまとめた全三巻の書物で、茶だけを主題にした本としては世界で最も古いものとされます。茶の起源、道具、製法、飲み方までを体系立てて記しました。陸羽は中国で「茶聖」と呼ばれています。",
+      "このころの茶は、茶葉を蒸して固めた<b>団茶（餅茶）</b>を砕き、湯で煮出して飲むものでした。いまの抹茶とはずいぶん違います。",
+      "ほかの選択肢も茶の名著です。<b>『喫茶養生記』</b>は鎌倉時代に日本の栄西が書いたもの。<b>『茶録』</b>（蔡襄）と<b>『大観茶論』</b>（皇帝・徽宗）はどちらも宋の時代の書で、茶を粉にして湯で点てる飲み方が広まった時代のものです。",
+      "その宋の飲み方を日本に伝えたのが栄西、とつなげて覚えると、中国と日本の茶の歴史が一本の線になります。"]},
+
+  {id:"rekishi-02", cat:"茶の歴史",
+   q:"村田珠光が弟子の古市播磨（ふるいちはりま）に宛てた『心の文（こころのふみ）』で、肝要だと説いたことはどれですか。",
+   c:["和漢のさかいをまぎらかすこと","唐物だけで座敷を飾ること","茶は大勢で賑やかに楽しむこと","点前の手順を寸分違わず守ること"], a:0,
+   e:["珠光は<b>「和漢のさかいをまぎらかす事、肝要」</b>と書き残しました。「和」は日本の品、「漢」は中国渡来の品。その境目を溶かして、一つの座敷で調和させなさい、という教えです。",
+      "当時の茶の湯は、<b>唐物（からもの）</b>と呼ばれる中国渡来の高価な美術品を並べて楽しむものが主流でした。珠光はそこに、素朴な和物を取り合わせる美しさを見いだしました。これが、のちの<b>わび茶</b>の出発点になります。",
+      "ただし珠光は、初心者が形だけまねて「冷え枯れた」風情を気取ることは戒めています。良いものを知ったうえでの簡素さでなければならない、ということです。",
+      "珠光は大徳寺の<b>一休宗純</b>に参禅したと伝えられ、茶と禅は同じ境地にあるという「茶禅一味」の考えにつながっていきます。"]},
+
+  {id:"chaji-01", cat:"茶事・茶会",
+   q:"炉の季節の正午の茶事で、初座（しょざ）に[[行われない]]ものはどれですか。",
+   c:["席入り","初炭","懐石","濃茶"], a:3,
+   e:["<b>濃茶は後座（ござ）</b>で練られます。正午の茶事は、途中の<b>中立（なかだち）</b>をはさんで、前半の初座と後半の後座に分かれます。",
+      "炉の季節の流れは、<b>初座</b>が「席入り → 初炭 → 懐石 → 主菓子」。客がいったん露地に出る中立を経て、<b>後座</b>が「濃茶 → 後炭 → 薄茶」。全体でおよそ四時間かかります。",
+      "覚えどころは季節による入れ替わりです。<b>炉の季節は初炭が先で懐石が後</b>、<b>風炉の季節は懐石が先で初炭が後</b>。暑い時期に早くから火を熾して座敷を暑くしないため、と説明されます。",
+      "床の飾りも変わります。初座は<b>掛物</b>、後座は掛物を巻き上げて<b>花</b>を入れるのが基本です。中立の間に席の景色ががらりと変わるのも、茶事の見どころです。"]},
+
+  {id:"chaji-02", cat:"茶事・茶会",
+   q:"懐石で、亭主が客と一人ずつ盃を交わす「千鳥の盃」のときに出される、海のものと山のものを盛った器（とその料理）を何といいますか。",
+   c:["八寸","強肴","箸洗","湯桶"], a:0,
+   e:["<b>八寸（はっすん）</b>は、杉の木地で作った約八寸（約24センチ）四方の角盆のことで、そこに盛る料理もあわせて八寸と呼びます。<b>海のもの</b>と<b>山のもの</b>を取り合わせて盛るのが基本です。",
+      "八寸が出ると、亭主が客一人ひとりと盃をやりとりする<b>千鳥の盃</b>が始まります。千鳥が浜を行き来するように、亭主が客の間を巡るところからついた名です。懐石のなかで、亭主と客がいちばん打ちとける場面です。",
+      "ほかの選択肢は懐石の別の場面です。<b>箸洗</b>は八寸の直前に出る、ごく薄味の小さな吸物で、口をすすぎ箸を清める役目。<b>強肴（しいざかな）</b>は焼物のあとに、酒のすすめとして出す追加の一品。<b>湯桶</b>は最後に香の物とともに出る、おこげに湯を注いだものです。",
+      "流れで覚えると整理できます。<b>飯・汁・向付 → 煮物椀 → 焼物 → 強肴 → 箸洗 → 八寸 → 湯桶・香の物</b>、そして主菓子へ。"]},
+
+  {id:"dougu-01", cat:"茶道具",
+   q:"掛物の上部から、二本の細長い帯のように垂れ下がっている部分を何といいますか。",
+   c:["風帯","八双","軸先","天"], a:0,
+   e:["<b>風帯（ふうたい）</b>です。表装の上のほうから二本並んで垂れる細い帯で、掛物を見上げたとき、まず目に入る部分のひとつです。",
+      "もとは中国の掛軸で、風に揺れて燕を驚かせ、書画を汚れから守ったとされ、<b>驚燕（きょうえん）</b>という別名があります。いまでは飾りとしての意味が大きく、風帯のない表装もあります。",
+      "ほかの部分も覚えておきましょう。<b>八双（はっそう）</b>は掛物のいちばん上に入っている細い横木で、ここに掛紐が付きます。<b>天</b>は本紙より上の表装部分、下は<b>地</b>。<b>軸先</b>は下端の軸棒の両端に付く飾りです。",
+      "本紙（書や絵の部分）のすぐ上下に細く入る裂が<b>一文字</b>、そのまわりを囲むのが<b>中廻し</b>。上から「八双 → 天（ここに風帯が下がる）→ 中廻し → 一文字 → 本紙」と、姿を思い浮かべながら言えるようにしておくと、図の問題にも強くなります。"]},
+
+  {id:"dougu-02", cat:"茶道具",
+   q:"「七種蓋置（しちしゅふたおき）」に[[含まれない]]ものはどれですか。",
+   c:["火舎","蟹","栄螺","引切"], a:3,
+   e:["<b>引切（ひききり）</b>は竹を切っただけの蓋置で、七種には含まれません。",
+      "七種蓋置は<b>火舎（ほや）・五徳・一閑人（いっかんじん）・三つ人形・蟹・栄螺（さざえ）・太鼓</b>の七つ。金属や陶磁器で作られた、形に趣向のある蓋置です。一閑人は、井戸の縁から人が中をのぞき込んでいる姿をしています。",
+      "引切は、青竹を切っただけの素朴な蓋置です。<b>炉用は節が上端近くにある「天節」、風炉用は節が真ん中にある「中節」</b>と使い分けます。青竹のものは本来、その一会かぎりで使うものとされてきました。",
+      "見分け方は単純で、<b>七種はどれも「何かの形をしている」</b>。ただの竹の筒である引切は、そこから外れます。"]},
+
+  {id:"roji-01", cat:"茶室・露地",
+   q:"露地の蹲踞（つくばい）に据えられる役石に[[当たらない]]ものはどれですか。",
+   c:["前石","手燭石","湯桶石","刀掛石"], a:3,
+   e:["<b>刀掛石（かたなかけいし）</b>は蹲踞ではなく、<b>躙口（にじりぐち）の脇</b>、刀掛の下に据える石です。武士はここに乗って刀を掛けてから、席に入りました。",
+      "蹲踞は、低く据えた手水鉢を中心に役石を組んだものです。正面の<b>前石</b>は、客がしゃがんで手と口を清めるための石。その左右に、夜の茶事で手燭を置く<b>手燭石</b>と、寒い時期に湯の入った桶を置く<b>湯桶石</b>が据えられます。",
+      "手水鉢と前石のあいだの、水が落ちる低い部分は<b>海</b>と呼ばれ、小石を敷き詰めます。",
+      "「蹲踞の役石」とくれば<b>前石・手燭石・湯桶石</b>の三つ。躙口まわりの石や腰掛待合の石が選択肢に混ざると迷いやすいので、<b>置き場所ごとに覚え分けて</b>おきましょう。"]},
+
+  {id:"roji-02", cat:"茶室・露地",
+   q:"露地の飛石の上に置かれ、「ここから先へは進まないでください」と客に伝える、縄を十文字にかけた小石を何といいますか。",
+   c:["関守石","踏分石","沓脱石","乗石"], a:0,
+   e:["<b>関守石（せきもりいし）</b>です。握りこぶしほどの丸い石に、黒い<b>棕櫚縄（しゅろなわ）</b>を十文字にかけてあります。「留石（とめいし）」「止め石」とも呼ばれます。",
+      "関所の番人のように道をふさぐ、というのが名前の由来です。<b>言葉も立て札も使わず、石ひとつで「こちらではありません」と伝える</b>。客もそれを見て、黙って別の道を行く。茶の湯らしい、静かな約束事です。",
+      "<b>踏分石（ふみわけいし）</b>は、飛石が二方向に分かれる場所に据える、ひと回り大きな石。関守石は、こうした分かれ道の進んではいけない側に置かれることが多いです。",
+      "<b>沓脱石（くつぬぎいし）</b>は躙口の前で履物を脱ぐための石、<b>乗石（のりいし）</b>もやはり躙口の前に並ぶ石です。どちらも「入口の石」と覚えておくと、関守石とは混ざりません。"]},
+
+  {id:"kokoro-03", cat:"茶のこころ",
+   q:"茶の湯では、夜明けに汲んだその日最初の水を尊びます。この水を何といいますか。",
+   c:["井華水","真水","浄水","清水"], a:0,
+   e:["<b>井華水（せいかすい）</b>です。「井」は井戸、「華」はその精華、つまりいちばん良いところ、という意味合いです。",
+      "一日のうちで水がもっとも澄むのは夜明け前だと考えられてきました。人も町もまだ動き出さず、井戸の水が静かに落ち着いている時刻です。亭主はその水を汲みに行くところから、茶事の一日が始まります。",
+      "茶席では水そのものが大切な道具のひとつです。名高い井戸の水をわざわざ汲んできて、客の前で釜に入れてみせる<b>名水点（めいすいだて）</b>という点前もあります。水指に注連縄を張って、特別な水であることを示します。",
+      "<b>夜明け・清らかさ・一日の最初</b>。この三つが結びつく言葉として覚えておくと、ほかの選択肢と迷いません。"]},
+
+  {id:"kokoro-04", cat:"茶のこころ",
+   q:"禅語「看脚下（かんきゃっか）」が説いていることはどれですか。",
+   c:["足元を見つめ、自分自身を省みよ","履物は揃えて脱ぎなさい","露地の飛石を踏み外すな","先を急がず、ゆっくり歩きなさい"], a:0,
+   e:["<b>自分の足元、すなわち自分自身をよく見よ</b>という教えです。外にばかり目を向けず、いま立っている場所と自分の在りようを省みなさい、ということです。",
+      "こんな逸話が伝わっています。師と三人の弟子が夜道を歩いていると、風で灯りが消えてしまった。真っ暗闇のなかで師が「さあ、どうする」と問うと、一人の弟子が答えたのが<b>「看脚下」</b>。これからどこへ行くかを論じる前に、まず自分の足元を見よ、という答えでした。",
+      "茶席では、この語を書いた掛物が<b>露地の腰掛待合や玄関</b>に掛けられることがあります。履物を脱ぎ、足元を整えて席に入る——その所作と言葉が重なって、二重の意味になるわけです。",
+      "ですから「履物を揃えなさい」という解釈も、まったくの間違いではありません。ただし<b>本来の意味は、自己を省みること</b>です。検定ではそちらが問われます。"]},
+
+  {id:"kokoro-05", cat:"茶のこころ",
+   q:"「守破離（しゅはり）」が表しているものはどれですか。",
+   c:["修行が進む三つの段階","茶室を構成する三つの空間","客がわきまえるべき三つの心得","道具の三つの格式"], a:0,
+   e:["<b>守・破・離</b>は、修行の深まりを三段階で表した言葉です。<b>守</b>は教わった型を忠実に守る段階、<b>破</b>はその型を破って工夫を加える段階、<b>離</b>は型から離れて自分の境地に至る段階。",
+      "利休の教えを伝える道歌に<b>「規矩作法 守り尽くして破るとも 離るるとても本（もと）を忘るな」</b>とあり、これが語の由来とされます。",
+      "肝心なのは最後の<b>「本を忘るな」</b>です。離れてよいのは型であって、根本ではない。型を知らないまま自己流で始めることは、守破離とは呼びません。",
+      "茶道にかぎらず、武道や芸事で広く使われる言葉になりました。<b>順番は守・破・離</b>。この並びを入れ替えた選択肢が出ることもあるので、順序で覚えてください。"]},
+
+  {id:"kokoro-06", cat:"茶のこころ",
+   q:"利休七則に[[含まれない]]ものはどれですか。",
+   c:["道具は名物を用いよ","茶は服のよきように","炭は湯の沸くように","相客に心せよ"], a:0,
+   e:["<b>利休七則に、道具の良し悪しを説いた一則はありません。</b>むしろわび茶は、名物に頼らない茶を目指したものです。",
+      "七則は次の七つです。<b>茶は服のよきように／炭は湯の沸くように／夏は涼しく冬は暖かに／花は野にあるように／刻限は早めに／降らずとも雨の用意／相客に心せよ</b>。",
+      "読み返すと、どれも<b>当たり前のこと</b>ばかりです。弟子がそう言ったとき、利休は「それができるなら、私があなたの弟子になろう」と答えたと伝えられます。",
+      "最後の<b>「相客に心せよ」</b>は、同席した客どうしが互いに気を配りなさい、という一則。亭主への心得ではなく、客への心得である点が問われやすいところです。"]},
+
+  {id:"rekishi-03", cat:"茶の歴史",
+   q:"『喫茶養生記』を著し、宋から茶の種を持ち帰って日本に喫茶を広めたとされる僧は誰ですか。",
+   c:["栄西","最澄","道元","一休宗純"], a:0,
+   e:["<b>栄西（えいさい／ようさい）</b>です。臨済宗を日本に伝えた鎌倉時代の僧で、二度にわたって宋に渡りました。",
+      "『喫茶養生記』は<b>日本で最初の茶の専門書</b>とされ、冒頭に<b>「茶は養生の仙薬なり、延齢の妙術なり」</b>と記されています。茶を薬として説いた書物です。この本を将軍源実朝に茶とともに献じ、二日酔いを治したという話が伝わっています。",
+      "栄西が持ち帰った茶は、<b>蒸した茶葉を臼で挽いて粉にし、湯を注いで茶筅で点てる</b>という宋の飲み方でした。これが今日の抹茶につながります。それ以前の、煮出して飲む団茶とは別の文化です。",
+      "中国の<b>陸羽『茶経』</b>と並べて覚えてください。<b>『茶経』は唐の中国で最古の茶書、『喫茶養生記』は鎌倉の日本で最古の茶書</b>です。"]},
+
+  {id:"rekishi-04", cat:"茶の歴史",
+   q:"栄西から茶の種を贈られ、京都・栂尾（とがのお）で茶を育てたと伝えられる僧は誰ですか。",
+   c:["明恵","法然","親鸞","一遍"], a:0,
+   e:["<b>明恵（みょうえ）上人</b>です。京都・栂尾の<b>高山寺</b>を開いた鎌倉時代の僧で、栄西から贈られた茶の種をこの地に蒔いたと伝えられます。",
+      "栂尾の茶はたいへん評判がよく、<b>「本茶（ほんちゃ）」</b>と呼ばれて別格に扱われました。それ以外の産地の茶は<b>「非茶（ひちゃ）」</b>。この区別が、のちの<b>闘茶</b>——飲んだ茶の産地を当てる遊び——の土台になります。",
+      "栂尾から株分けされた茶が<b>宇治</b>に伝わり、やがて宇治が茶の一大産地になっていきます。高山寺は今も「日本最古の茶園」を伝えています。",
+      "<b>栄西が持ち帰り、明恵が栂尾で育て、宇治へ広がった</b>——この流れで覚えると、人名と地名が結びつきます。"]},
+
+  {id:"rekishi-05", cat:"茶の歴史",
+   q:"室町幕府八代将軍・足利義政のもとに集められた、中国渡来の美術工芸品の名品を何と呼びますか。",
+   c:["東山御物","大名物","中興名物","柳営御物"], a:0,
+   e:["<b>東山御物（ひがしやまごもつ）</b>です。義政が営んだ<b>東山山荘（のちの慈照寺・銀閣）</b>にちなむ呼び名で、唐絵・茶入・天目茶碗などの唐物の名品が含まれます。",
+      "これらの品々を見立て、格付けし、飾り方を定めたのが<b>同朋衆（どうぼうしゅう）</b>と呼ばれる側近たちです。なかでも<b>能阿弥・芸阿弥・相阿弥</b>の三代が知られ、座敷飾りの作法をまとめました。書院の茶の原型です。",
+      "ほかの選択肢も名物の分類です。<b>大名物</b>は利休以前から伝わる名物、<b>中興名物</b>は<b>小堀遠州</b>が見出した名物。時代の順で並べると、東山御物 → 大名物 → 名物 → 中興名物、という流れになります。",
+      "義政の時代は、唐物を飾って楽しむ豪奢な茶でした。<b>村田珠光</b>が和物を取り合わせるわび茶を説くのは、まさにこの流れに対してのことです。"]},
+
+  {id:"rekishi-06", cat:"茶の歴史",
+   q:"明治三十九年（1906）にニューヨークで『茶の本』を英文で出版し、茶の文化を海外へ紹介した人物は誰ですか。",
+   c:["岡倉天心","井伊直弼","松平不昧","高橋箒庵"], a:0,
+   e:["<b>岡倉天心（覚三）</b>です。美術行政家・思想家として知られ、東京美術学校の設立やボストン美術館での活動にも関わりました。",
+      "『茶の本』（The Book of Tea）は<b>英語で書かれています</b>。日本人向けの茶道入門書ではなく、<b>西洋の読者に向けて東洋の美意識を説いた本</b>でした。日露戦争の直後、日本が好戦的な国と見られていた時期に出された点も重要です。",
+      "天心は茶道を<b>「不完全なものへの崇拝」</b>と表現しました。欠けたもの、整いきらないものの中に美を見るという考え方で、わびの思想を西洋の言葉に置き換えた一節として有名です。",
+      "ほかの選択肢も茶に関わる人物です。<b>井伊直弼</b>は幕末の大老で『茶湯一会集』を著し「一期一会」を説いた人。<b>松平不昧</b>は江戸後期の大名茶人。<b>高橋箒庵</b>は明治・大正の数寄者です。<b>海外へ、英語で、明治39年</b>とくれば天心です。"]},
+
+  {id:"chaji-03", cat:"茶事・茶会",
+   q:"正午の茶事は、一般にどれくらいの時間をかけて行われますか。",
+   c:["約四時間","約一時間","約二時間","約六時間"], a:0,
+   e:["<b>およそ四時間</b>です。茶事のなかでもっとも正式とされる形で、席入りから退出までをこの時間で進めます。",
+      "内訳はおおよそ、<b>席入りと初炭に三十分、懐石に一時間半、中立をはさんで濃茶に四十分、後炭と薄茶に四十分</b>といったところ。食事と茶の両方が入るので、これだけの長さになります。",
+      "この四時間を守るために、利休七則に<b>「刻限は早めに」</b>とあります。客は定刻より少し早めに着くもの、という心得です。遅れれば全体が押し、亭主の支度した湯加減も崩れます。",
+      "茶事には正午のほかにも、<b>夜咄（よばなし）・暁（あかつき）・朝茶・飯後（はんご）・跡見・不時</b>などがあり、あわせて<b>茶事七式</b>と呼ばれます。正午の茶事は、その基本形です。"]},
+
+  {id:"chaji-04", cat:"茶事・茶会",
+   q:"茶事の中立のあと、客を後座に招き入れる合図として、小間で一般に打たれる鳴り物はどれですか。",
+   c:["銅鑼","太鼓","鈴","拍子木"], a:0,
+   e:["<b>銅鑼（どら）</b>です。中立のあいだ、客は腰掛待合で待ちます。亭主は席の支度が整うと銅鑼を打ち、それが「どうぞお入りください」の合図になります。",
+      "打ち方には決まりがあり、<b>大・小・中・中・大</b>のように強弱をつけて打ちます。客の人数によって打つ回数を変えることもあります。言葉を使わず、音だけで伝えるところに茶の湯らしさがあります。",
+      "広間では<b>喚鐘（かんしょう）</b>という釣鐘を用いることがあります。<b>小間は銅鑼、広間は喚鐘</b>と対にして覚えておくと整理できます。",
+      "この中立のあいだに、亭主は床の<b>掛物を巻き上げて花を入れ</b>、席の景色をすっかり改めます。客が戻って最初に目にするのが、その花です。"]},
+
+  {id:"chaji-05", cat:"茶事・茶会",
+   q:"茶壺の封を切り、その年の新茶を初めて使う茶事を何といいますか。",
+   c:["口切の茶事","名残の茶事","跡見の茶事","暁の茶事"], a:0,
+   e:["<b>口切（くちきり）の茶事</b>です。初夏に摘んだ茶を茶壺に詰めて夏を越させ、十一月になってその封を切ります。壺から取り出した葉を石臼で挽き、その場で抹茶にして客にふるまいます。",
+      "時期はちょうど<b>炉開き</b>と重なります。新しい火と新しい茶が揃う、一年でもっともめでたい茶事とされ、<b>「茶人の正月」</b>と呼ばれます。",
+      "なぜ夏を越させるのか。摘みたての茶は香りが立ちすぎて角があり、<b>数か月寝かせることで味がまろやかになる</b>からです。熟成を待つという考え方です。",
+      "対になるのが<b>名残（なごり）の茶事</b>。十月、その年の茶を使い切る頃に催します。<b>口切は十一月の始まり、名残は十月の終わり</b>。茶の一年は、この二つで区切られています。"]},
+
+  {id:"chaji-06", cat:"茶事・茶会",
+   q:"懐石の基本である「一汁三菜」の三菜に[[当たらない]]ものはどれですか。",
+   c:["八寸","向付","煮物椀","焼物"], a:0,
+   e:["<b>八寸は三菜に含まれません。</b>一汁三菜の三菜は<b>向付・煮物椀・焼物</b>の三つで、八寸はそのあとに出される、酒の肴にあたる一品です。",
+      "一汁は<b>味噌汁</b>、飯とともに最初に出されます。<b>向付</b>は膳の向こう側に置かれる膾や刺身、<b>煮物椀</b>は懐石の主役とされる汁もの、<b>焼物</b>は魚の切り身などです。",
+      "懐石はもともと<b>濃茶をおいしくいただくための軽い食事</b>です。空腹のまま濃茶を飲むと身体にさわるため、腹を温める程度に供されます。禅僧が温めた石を懐に入れて飢えをしのいだ、という語源が伝えられています。",
+      "八寸が出ると、亭主と客が盃を交わす<b>千鳥の盃</b>が始まります。<b>三菜は食事、八寸は酒の席</b>と役割で分けて覚えると混ざりません。"]},
+
+  {id:"dougu-03", cat:"茶道具",
+   q:"茶入の形のうち、肩が角張って張っているものを何といいますか。",
+   c:["肩衝","茄子","文琳","大海"], a:0,
+   e:["<b>肩衝（かたつき）</b>です。肩の部分が水平に張り出し、角が立った姿をしています。茶入の形のなかでもっとも格が高いとされ、名物にも多く見られます。",
+      "ほかの形も姿がそのまま名前になっています。<b>茄子（なす）</b>は野菜の茄子に似たふっくらと丸い形、<b>文琳（ぶんりん）</b>は林檎に似た形で、文琳とは林檎の雅称です。<b>大海（たいかい）</b>は口が広く背の低い、平たい形。",
+      "茶入は<b>濃茶</b>を入れる陶器の容器です。薄茶用の棗が木地に漆塗りであるのに対し、茶入は焼物。格としては茶入のほうが上とされます。",
+      "茶入には<b>仕覆（しふく）</b>という裂地の袋が添えられ、濃茶の最後に客がこれを拝見します。<b>形の名前は姿から来ている</b>と覚えておけば、知らない名前が出ても見当がつきます。"]},
+
+  {id:"dougu-04", cat:"茶道具",
+   q:"茶の湯釜の名産地として知られる芦屋釜は、現在の何県で作られたものですか。",
+   c:["福岡県","兵庫県","栃木県","佐賀県"], a:0,
+   e:["<b>福岡県</b>です。遠賀川の河口にあった<b>筑前芦屋</b>（現在の福岡県芦屋町）で作られました。兵庫県の芦屋市と紛らわしいので、ここが問われやすいところです。",
+      "芦屋釜は<b>肌がなめらかで、真形（しんなり）と呼ばれる端正な形</b>をしており、表面に松や菊などの絵柄が鋳出されているのが特徴です。優美で品のよい釜として、室町時代から珍重されてきました。",
+      "もう一方の名産地が<b>天明（てんみょう／天命）釜</b>で、こちらは<b>栃木県佐野市</b>。芦屋とは対照的に、肌が荒く形も歪みのある、素朴な釜です。わび茶の好みに合うとされました。",
+      "<b>芦屋は福岡で優美、天明は栃木で素朴</b>。二つを対にして、産地と作風をセットで覚えてください。"]},
+
+  {id:"dougu-05", cat:"茶道具",
+   q:"茶杓につけられた銘は、ふつうどこに書かれていますか。",
+   c:["茶杓を納める筒","茶杓の櫂先の裏","茶杓の節の部分","茶杓を包む布"], a:0,
+   e:["<b>茶杓を納める竹の筒</b>に書かれます。茶杓そのものには書きません。茶杓は茶に触れる道具ですから、墨を入れることはしないわけです。",
+      "作者自身が削り、自分で筒を作って銘を書いたものを<b>共筒（ともづつ）</b>といい、もっとも価値が高いとされます。筒には銘のほか、作者の署名や花押が記されることもあります。",
+      "銘には<b>その折の季節や心持ち</b>が込められます。「初霜」「松風」「若草」といった具合で、茶会の主題と響き合わせます。客が「お茶杓のご銘は」と尋ねるのは、そこを味わうためです。",
+      "茶杓は<b>竹を一本削って作る、もっとも簡素な道具</b>でありながら、作者の人柄が出るとされ、茶人がみずから削って贈ることもありました。利休の削った茶杓は今日まで名品として伝わっています。"]},
+
+  {id:"dougu-06", cat:"茶道具",
+   q:"楽茶碗の作り方として正しいものはどれですか。",
+   c:["轆轤を使わず、手で捏ねて形を作る","轆轤で均一な形に挽き上げる","型に流し込んで成形する","板状の土を貼り合わせて作る"], a:0,
+   e:["<b>手捏ね（てづくね）</b>です。轆轤を使わず、土の塊を手で押し広げ、箆（へら）で削って形を整えます。",
+      "そのため<b>一碗ごとに形が違い、左右が揃いません。</b>轆轤で挽いた茶碗の整った美しさとは逆の方向です。利休が長次郎に作らせた茶碗は、まさにこの手捏ねの、歪みを含んだ姿でした。",
+      "楽茶碗は<b>低い温度で焼き、窯から真っ赤なうちに引き出して急冷する</b>のも特徴です。土が柔らかく焼き上がるので、<b>手に持つと軽く、熱が伝わりにくい</b>。茶碗として実に理にかなっています。",
+      "茶碗の格を表す言葉に<b>「一楽二萩三唐津」</b>があります。轆轤を使わない、手の跡の残る茶碗が第一に挙げられるところに、わび茶の美意識が表れています。"]},
+
+  {id:"roji-03", cat:"茶室・露地",
+   q:"表千家の代表的な茶室はどれですか。",
+   c:["不審菴","今日庵","官休庵","燕庵"], a:0,
+   e:["<b>不審菴（ふしんあん）</b>です。三千家はそれぞれ茶室の名が家の呼び名にもなっており、<b>表千家は不審菴、裏千家は今日庵、武者小路千家は官休庵</b>です。",
+      "名の由来は禅語<b>「不審花開今日春」</b>（不審、花開く今日の春）とされます。この一句から<b>不審菴</b>と<b>今日庵</b>の両方の名が出ているのが面白いところです。",
+      "「表」「裏」という呼び方は、通りに面した表側に不審菴、その奥に今日庵があることから来ています。千宗旦の<b>三男・江岑宗左が表千家、四男・仙叟宗室が裏千家、次男・一翁宗守が武者小路千家</b>を興しました。",
+      "<b>燕庵（えんなん）</b>は藪内家の茶室で、三千家とは別の流れです。古田織部好みと伝えられています。"]},
+
+  {id:"roji-04", cat:"茶室・露地",
+   q:"千利休の作と伝えられ、国宝に指定されている二畳の茶室はどれですか。",
+   c:["待庵","如庵","密庵","忘筌"], a:0,
+   e:["<b>待庵（たいあん）</b>です。京都府大山崎町の<b>妙喜庵</b>にあり、<b>現存する利休作と確実に伝わる唯一の茶室</b>とされます。",
+      "広さはわずか<b>二畳</b>。亭主と客が膝を突き合わせるほどの空間です。壁は隅まで塗り回し、天井も低く、まさにわび茶を突き詰めた姿といえます。",
+      "国宝の茶室は三つあります。<b>待庵（妙喜庵）・如庵（じょあん／愛知県犬山）・密庵（みったん／京都・龍光院）</b>。<b>如庵は織田有楽斎</b>の作と伝わります。この三つはまとめて問われやすいところです。",
+      "<b>忘筌（ぼうせん）</b>は大徳寺孤篷庵にある<b>小堀遠州</b>好みの茶室で、こちらは国宝ではなく重要文化財です。<b>二畳・国宝・利休</b>とくれば待庵です。"]},
+
+  {id:"roji-05", cat:"茶室・露地",
+   q:"露地を外露地と内露地に分ける、途中に設けられた門を何といいますか。",
+   c:["中門","露地門","梅見門","猿戸"], a:0,
+   e:["<b>中門（ちゅうもん）</b>です。露地の途中に設けられ、ここを境に<b>外露地</b>と<b>内露地</b>が分かれます。",
+      "ただの仕切りではありません。客は中門をくぐることで、<b>俗世から茶席の世界へ一歩入る</b>とされます。亭主が客を迎える<b>迎付（むかえつけ）</b>も、多くはこの中門で行われます。言葉を交わさず、黙礼だけで挨拶します。",
+      "中門の形にはいくつかあり、<b>猿戸（さるど）・編笠門・揚簀戸（あげすど）・中潜（なかくぐり）</b>などと呼ばれます。つまり猿戸は「中門の一種」であって、中門と並ぶ別物ではありません。",
+      "露地全体が<b>外から内へ、俗から聖へと近づいていく道のり</b>として作られています。中門はその途中にある関所のようなものだと考えると、役割が腑に落ちます。"]},
+
+  {id:"roji-06", cat:"茶室・露地",
+   q:"茶室の広さについて、四畳半より狭いものを何と呼びますか。",
+   c:["小間","広間","書院","数寄屋"], a:0,
+   e:["<b>小間（こま）</b>です。四畳半より狭い茶室を小間、広いものを<b>広間</b>と呼び分けます。四畳半はちょうど境目にあたり、どちらにも属する特別な広さとされます。",
+      "小間は<b>わび茶のための空間</b>です。躙口から身をかがめて入り、天井は低く、窓は小さい。亭主と客の距離が近く、濃茶のような密な茶に向きます。待庵の二畳はその極みです。",
+      "広間は<b>書院造の流れをくむ、改まった空間</b>です。貴人口から立って入ることができ、床も広く、棚物を飾ることもできます。大勢の客を迎える茶会に使われます。",
+      "小間では畳の寸法も変わります。丸畳の四分の三の大きさの<b>台目畳（だいめだたみ）</b>を使って点前座を切り詰め、空間をより引き締めた造りを<b>台目構え</b>といいます。"]},
+
+  {id:"rekishi-07", cat:"茶の歴史",
+   q:"平安時代、嵯峨天皇ら宮廷貴族に愛飲された、茶葉を蒸して固めた茶の形態を何といいますか。",
+   c:["団茶","挽茶","煎茶","荒茶"], a:0,
+   e:["<b>団茶（だんちゃ）</b>です。茶葉を蒸して臼でつき、固めて乾かしたもので、形から<b>餅茶（へいちゃ）</b>とも呼ばれます。飲むときは削って火であぶり、煮出しました。",
+      "唐から伝わった飲み方で、<b>陸羽『茶経』に記されているのもこの団茶</b>です。いまの抹茶とはまったく別のもので、塩などを加えて煮る、濃いスープのような飲み物だったと考えられています。",
+      "この時代の茶は<b>貴族と僧侶だけのもの</b>でした。遣唐使が廃止されると唐の文化が薄れ、喫茶の習慣もいったん衰えます。",
+      "茶が再び日本に入るのは、<b>鎌倉時代に栄西が宋から持ち帰ったとき</b>。このときの飲み方が、粉にして湯で点てる今日の抹茶につながります。<b>平安は団茶、鎌倉からが抹茶</b>と時代で区切って覚えてください。"]},
+
+  {id:"rekishi-08", cat:"茶の歴史",
+   q:"鎌倉時代以降、中国から輸入された美術工芸品を総称して何と呼びますか。",
+   c:["唐物","和物","島物","高麗物"], a:0,
+   e:["<b>唐物（からもの）</b>です。中国渡来という意味で、唐の時代の品にかぎりません。天目茶碗、唐絵、茶入など、禅僧や貿易によってもたらされました。",
+      "唐物は<b>当時もっとも格の高い品</b>とされ、武家が競って集めました。足利義政が集めた<b>東山御物</b>も、その代表です。<b>唐物を飾って楽しむ茶</b>が、室町の書院の茶でした。",
+      "これに対し、日本でつくられたものが<b>和物</b>、朝鮮半島のものが<b>高麗物</b>、東南アジアのものが<b>島物</b>です。",
+      "<b>村田珠光が「和漢のさかいをまぎらかす」と説いた</b>のは、この唐物偏重に対してのことでした。唐物と和物を同じ座敷に取り合わせる——そこからわび茶が始まります。<b>唐物という言葉を知らないと、珠光の教えの意味が分かりません。</b>"]},
+
+  {id:"rekishi-09", cat:"茶の歴史",
+   q:"南北朝から室町時代にかけて流行した、飲んだ茶の産地を当てる遊びを何といいますか。",
+   c:["闘茶","茶カブキ","回し飲み","茶寄合"], a:0,
+   e:["<b>闘茶（とうちゃ）</b>です。栂尾産の<b>本茶</b>と、それ以外の産地の<b>非茶</b>を飲み分け、当てた回数を競う遊びでした。",
+      "当初は風流な遊びでしたが、しだいに<b>豪華な賞品を賭ける博打</b>のようになり、派手な衣装で集まる<b>婆娑羅（ばさら）</b>の風潮と結びつきました。幕府が禁令を出すほどの流行ぶりです。",
+      "この<b>賑やかで遊興的な茶</b>に対する反省から、簡素で精神性を重んじる茶が生まれます。<b>村田珠光のわび茶は、闘茶の対極</b>にあると考えると、流れがつかめます。",
+      "なお、七事式のひとつ<b>茶カブキ</b>は、この闘茶の名残を作法として整えたものです。濃茶を飲み分けて銘を当てる修練で、遊びではなく稽古として残りました。"]},
+
+  {id:"rekishi-10", cat:"茶の歴史",
+   q:"千利休の師にあたり、和歌の心をわび茶に取り入れた堺の豪商茶人は誰ですか。",
+   c:["武野紹鷗","今井宗久","津田宗及","山上宗二"], a:0,
+   e:["<b>武野紹鷗（たけのじょうおう）</b>です。堺の裕福な商家に生まれ、京で<b>三条西実隆</b>に和歌を学びました。歌の心と茶の心は通じるという考えが、わび茶の骨格をつくります。",
+      "紹鷗は、それまで用いられなかった<b>備前・信楽といった和物の日常雑器</b>を茶席に取り入れました。唐物の名品でなくとも美しいものはある、という見立ての目です。",
+      "わび茶の流れは三代で語られます。<b>村田珠光が生み、武野紹鷗が育て、千利休が大成した</b>。この並びは検定でもよく問われます。",
+      "ほかの選択肢も堺の茶人です。<b>今井宗久・津田宗及・千利休</b>は信長や秀吉に仕えた<b>天下三宗匠</b>。<b>山上宗二</b>は利休の弟子で、『山上宗二記』を残しました。"]},
+
+  {id:"rekishi-11", cat:"茶の歴史",
+   q:"天正十五年（1587）、豊臣秀吉が身分を問わず参加を呼びかけて催した大茶会を何といいますか。",
+   c:["北野大茶湯","醍醐の茶会","禁中茶会","山崎の茶会"], a:0,
+   e:["<b>北野大茶湯（きたのおおちゃのゆ）</b>です。京都の<b>北野天満宮</b>で開かれました。",
+      "高札が立てられ、<b>武士でも町人でも百姓でも、茶の湯を好む者は誰でも参加してよい</b>と触れられました。茶道具を持たない者は<b>茶碗ひとつと代わりの物を持参すればよい</b>、とまで記されています。",
+      "秀吉自身も茶を点て、参加者は千人を超えたと伝わります。ところが<b>十日間の予定が、わずか一日で打ち切られました</b>。理由は諸説あり、はっきりしません。",
+      "秀吉といえば<b>黄金の茶室</b>も有名です。組み立て式で、御所へ運んで天皇に茶を献じました。<b>一方に黄金、一方に誰でも参加できる大茶会</b>。同じ時期に利休のわび茶も進んでいたことを思うと、桃山という時代の振れ幅が見えてきます。"]},
+
+  {id:"rekishi-12", cat:"茶の歴史",
+   q:"利休のあとをうけて将軍家の茶道師範となり、歪みや破調を好む大胆な作風で知られる武将は誰ですか。",
+   c:["古田織部","細川三斎","蒲生氏郷","花房中務"], a:0,
+   e:["<b>古田織部（ふるたおりべ）</b>です。利休の弟子のなかでもとくにすぐれた七人を<b>利休七哲</b>といい、織部はその筆頭に数えられます。",
+      "作風は利休と対照的です。利休が<b>静かで左右対称の整った美</b>を求めたのに対し、織部は<b>わざと歪めた沓形の茶碗、大胆な文様、激しい色使い</b>を好みました。織部焼にその美意識がそのまま出ています。",
+      "茶室でも、客の入口と給仕の動線を分けたり、窓を増やして明るくしたりと、<b>利休の張り詰めた形をあえて崩しています</b>。弟子が師の型を破る——まさに<b>守破離の「破」</b>です。",
+      "織部もまた、利休と同じく<b>大坂夏の陣ののちに切腹を命じられています</b>。天下人と茶人の距離の近さが、そのまま危うさでもあった時代でした。"]},
+
+  {id:"rekishi-13", cat:"茶の歴史",
+   q:"織部に学び、「きれいさび」と評される作風を打ち立てた江戸初期の大名茶人は誰ですか。",
+   c:["小堀遠州","片桐石州","金森宗和","松平不昧"], a:0,
+   e:["<b>小堀遠州（こぼりえんしゅう）</b>です。幕府の作事奉行を務め、建築や庭園にも才を発揮しました。",
+      "<b>「きれいさび」</b>とは、わびの簡素さのなかに明るさと上品さを込めた作風のこと。利休の張り詰めたわび、織部の荒々しい破調を経て、<b>天下が落ち着いた江戸の茶</b>へと向かいます。",
+      "遠州が見出して世に出した名物を<b>中興名物</b>といいます。道具に歌をひいて<b>銘</b>をつけることを好み、和歌の教養を茶の湯に持ち込みました。",
+      "三人を並べて覚えてください。<b>利休のわび → 織部の破調 → 遠州のきれいさび</b>。師弟でつながりながら、作風が振り子のように振れていくのが面白いところです。"]},
+
+  {id:"rekishi-14", cat:"茶の歴史",
+   q:"表千家・裏千家・武者小路千家の三千家は、誰の子らによって興されましたか。",
+   c:["千宗旦","千利休","千道安","少庵宗淳"], a:0,
+   e:["<b>千宗旦（せんそうたん）</b>です。利休の孫にあたり、利休の切腹ののち、いったん途絶えた千家を父・少庵とともに再興しました。",
+      "宗旦の子らがそれぞれ家を興します。<b>次男・一翁宗守が武者小路千家（官休庵）、三男・江岑宗左が表千家（不審菴）、四男・仙叟宗室が裏千家（今日庵）</b>。宗旦は隠居所の今日庵を四男に譲りました。",
+      "宗旦は生涯仕官せず、清貧な茶を貫いて<b>「乞食宗旦（こじきそうたん）」</b>とも呼ばれました。ただし子らには大名に仕える道を選ばせており、それが千家の存続につながります。",
+      "「表」「裏」の呼び方は、<b>通りに面した表側に不審菴、その奥に今日庵がある</b>ことから来ています。<b>次男が武者小路、三男が表、四男が裏</b>——この順番が問われます。"]},
+
+  {id:"rekishi-15", cat:"茶の歴史",
+   q:"江戸中期、広間で五人以上が一度に茶の湯を稽古するために考案された方法を何といいますか。",
+   c:["七事式","六事式","五事式","三事式"], a:0,
+   e:["<b>七事式（しちじしき）</b>です。表千家七代<b>如心斎</b>と裏千家八代<b>又玄斎一燈</b>の兄弟が、大徳寺の僧の協力を得て定めたとされます。",
+      "七つの式は<b>花月・且座・廻り炭・廻り花・茶カブキ・一二三・数茶</b>。札を引いて役を決めるので、誰が何をするかがその場で決まります。いつ当たってもよいように、全員が全部の役を覚えておかねばなりません。",
+      "なぜこんなものが作られたのか。天下泰平の江戸中期、<b>茶の湯の人口が増えすぎて稽古が渋滞した</b>からです。一人ずつ点前をさせていたのでは時間が足りません。",
+      "同時に、<b>緊張感を失った茶に活を入れる</b>ねらいもありました。遊びの要素を入れつつ、中身はあくまで修練です。<b>闘茶が茶カブキとして取り込まれた</b>のもこのときです。"]},
+
+  {id:"rekishi-16", cat:"茶の歴史",
+   q:"元禄三年（1690）、立花実山によって編まれた、利休の茶の湯を伝えるとされる書物はどれですか。",
+   c:["『南方録』","『山上宗二記』","『茶湯一会集』","『雲州蔵帳』"], a:0,
+   e:["<b>『南方録（なんぽうろく）』</b>です。利休の弟子<b>南坊宗啓</b>が師の教えを書き留めたものを、福岡藩士の立花実山が見いだして編んだ、とされます。",
+      "<b>「小座敷の茶の湯は、第一仏法をもって修行得道することなり」</b>といった、茶と禅を結びつける語で知られ、わび茶の思想を知る上で最も重んじられてきました。",
+      "ただし<b>利休の死から百年近くたってから世に出た</b>ため、どこまでが利休の言葉なのかには議論があります。実山の創作が多く含まれるという見方もあります。",
+      "ほかの選択肢も茶書です。<b>『山上宗二記』</b>は利休の弟子山上宗二が桃山期に記したもの、<b>『茶湯一会集』</b>は幕末の井伊直弼が「一期一会」を説いた書、<b>『雲州蔵帳』</b>は松江藩主<b>松平不昧</b>の道具目録です。"]}
+  ];
+
+  /* ── 記録（この端末だけに保存） ── */
+  const KEY = "keikocho.v2";
+  let state = {rec:{}, cat:"all"};
+  try{ const s = JSON.parse(localStorage.getItem(KEY)); if(s && s.rec) state = s; }catch(e){}
+  const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} };
+
+  const $ = id => document.getElementById(id);
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const history = [];
+  let cur = null, answered = false;
+
+  function shuffle(a){ a = a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+
+  /* 出題：まだ出ていない問い → 間違えた問いほど出やすく */
+  function pick(){
+    const pool = Q.filter(q => state.cat === "all" || q.cat === state.cat);
+    const k = Math.min(3, pool.length - 1);
+    const recent = k > 0 ? history.slice(-k) : [];
+    const cand = pool.filter(q => !recent.includes(q.id));
+    const unseen = cand.filter(q => !state.rec[q.id]);
+    if(unseen.length) return unseen[Math.floor(Math.random()*unseen.length)];
+    const W = [8,4,2,1];
+    const w = cand.map(q => W[Math.min(state.rec[q.id].box, 3)]);
+    let r = Math.random() * w.reduce((s,x)=>s+x, 0);
+    for(let i=0;i<cand.length;i++){ r -= w[i]; if(r <= 0) return cand[i]; }
+    return cand[cand.length-1];
+  }
+
+  function renderCats(){
+    const count = c => Q.filter(q => c === "all" || q.cat === c).length;
+    $("cats").innerHTML = ["all", ...CATS].map(c =>
+      `<button class="chip" data-cat="${c}" aria-pressed="${state.cat===c}">${c==="all"?"すべて":c}<small>${count(c)}</small></button>`).join("");
+  }
+
+  function renderStat(){
+    const rs = Object.values(state.rec);
+    const n = rs.reduce((s,r)=>s+r.n,0), ok = rs.reduce((s,r)=>s+r.ok,0);
+    $("stat").textContent = n ? `この端末で ${n}問 解答　正答率 ${Math.round(ok/n*100)}％` : "答えた記録は、この端末に残ります";
+  }
+
+  function next(){
+    const q = pick();
+    history.push(q.id);
+    const order = shuffle(q.c.map((t,i)=>({t, ok:i===q.a})));
+    cur = {q, order, ans:order.findIndex(o=>o.ok)};
+    answered = false;
+
+    $("tagCat").textContent = q.cat;
+    const r = state.rec[q.id];
+    const seen = $("seen");
+    if(!r){ seen.textContent = "はじめての問い"; seen.className = "seen"; }
+    else if(r.box === 0){ seen.textContent = "前回まちがえた問い"; seen.className = "seen ng"; }
+    else { seen.textContent = `${r.n}回目`; seen.className = "seen"; }
+
+    $("qText").innerHTML = q.q.replace(/\[\[(.+?)\]\]/g, '<em class="neg">$1</em>');
+    $("choices").innerHTML = order.map((o,i) =>
+      `<button class="ch" data-i="${i}"><span class="k">${i+1}</span><span>${o.t}</span></button>`).join("");
+    $("answer").hidden = true;
+    renderStat();
+  }
+
+  function answer(i){
+    if(answered) return;
+    answered = true;
+    const ok = i === cur.ans;
+    const r = state.rec[cur.q.id] || {n:0, ok:0, box:0};
+    r.n++; if(ok){ r.ok++; r.box = Math.min(r.box+1, 3); } else { r.box = 0; }
+    state.rec[cur.q.id] = r; save();
+
+    [...$("choices").children].forEach((b,j) => {
+      b.disabled = true;
+      b.classList.add(j === cur.ans ? "ok" : j === i ? "ng" : "dim");
+    });
+    const vm = $("vmark");
+    vm.className = "vmark " + (ok ? "ok" : "ng");
+    vm.innerHTML = ok ? "◯　正解" : `×　不正解<span>正解は「${cur.order[cur.ans].t}」</span>`;
+    $("expl").innerHTML = cur.q.e.map(p => `<p>${p}</p>`).join("");
+    $("answer").hidden = false;
+    renderStat();
+    $("answer").scrollIntoView({behavior: reduced ? "auto" : "smooth", block:"start"});
+  }
+
+  /* ── 記録画面 ── */
+  function showRec(){
+    $("play").hidden = true; $("rec").hidden = false;
+    window.scrollTo({top:0});
+    const rs = Object.values(state.rec);
+    const n = rs.reduce((s,r)=>s+r.n,0), ok = rs.reduce((s,r)=>s+r.ok,0);
+    const pct = n ? Math.round(ok/n*100) : 0;
+    const met = Object.keys(state.rec).filter(id => Q.some(q=>q.id===id)).length;
+
+    const c = $("ensoCircle"), len = 2*Math.PI*82, drawn = (len - len*0.055) * pct/100;
+    c.style.stroke = pct >= 70 ? "var(--matsuba)" : "var(--shu)";
+    c.style.strokeDasharray = `${len} ${len}`;
+    c.style.transition = "none"; c.style.strokeDashoffset = len;
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      c.style.transition = "stroke-dashoffset 1.1s cubic-bezier(.35,.9,.3,1)";
+      c.style.strokeDashoffset = String(len - drawn);
+    }));
+    $("pctNum").textContent = pct;
+    $("rawNum").textContent = n ? `${n}回答えて ${ok}回正解` : "まだ記録がありません";
+    const weak = Q.filter(q => state.rec[q.id] && state.rec[q.id].box === 0).length;
+    $("summary").textContent = `全${Q.length}問のうち ${met}問に出会いました。` + (weak ? `いま苦手な問いが ${weak}問あります。優先して出します。` : "");
+
+    $("brk").innerHTML = CATS.map(cat => {
+      const ids = Q.filter(q=>q.cat===cat).map(q=>q.id);
+      let cn = 0, co = 0; ids.forEach(id => { const r = state.rec[id]; if(r){ cn += r.n; co += r.ok; } });
+      const p = cn ? Math.round(co/cn*100) : 0;
+      return `<div><span>${cat}</span><span class="track"><i style="width:${p}%"></i></span><span class="num">${cn ? p+"％" : "—"}</span></div>`;
+    }).join("");
+  }
+  function hideRec(){ $("rec").hidden = true; $("play").hidden = false; resetArm(); window.scrollTo({top:0}); }
+
+  let armed = false;
+  function resetArm(){ armed = false; $("reset").classList.remove("armed"); $("reset").textContent = "記録を消す"; }
+
+  /* ── 操作 ── */
+  $("cats").addEventListener("click", e => {
+    const b = e.target.closest("[data-cat]"); if(!b) return;
+    state.cat = b.dataset.cat; save(); renderCats(); next();
+  });
+  $("choices").addEventListener("click", e => {
+    const b = e.target.closest("[data-i]"); if(b) answer(+b.dataset.i);
+  });
+  $("next").addEventListener("click", () => {
+    next();
+    $("play").scrollIntoView({behavior: reduced ? "auto" : "smooth", block:"start"});
+  });
+  $("openRec").addEventListener("click", () => $("rec").hidden ? showRec() : hideRec());
+  $("closeRec").addEventListener("click", hideRec);
+  $("reset").addEventListener("click", () => {
+    if(!armed){ armed = true; $("reset").classList.add("armed"); $("reset").textContent = "もう一度押すと消えます"; return; }
+    state = {rec:{}, cat:state.cat}; save(); resetArm(); showRec();
+  });
+  document.addEventListener("keydown", e => {
+    if($("play").hidden) return;
+    if(!answered && e.key >= "1" && e.key <= "4") answer(+e.key - 1);
+    else if(answered && e.key === "Enter"){ e.preventDefault(); $("next").click(); }
+  });
+
+  renderCats();
+  next();
+})();
+</script>
+
+<script>
+  if("serviceWorker" in navigator){
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    });
+  }
+</script>
+
+</body>
+</html>
