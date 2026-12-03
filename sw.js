@@ -1,6 +1,6 @@
 ﻿/* おけいこ — オフラインで開けるようにするための仕組み
    中身を更新したときは VERSION の数字を1つ増やすこと */
-const VERSION = "okeiko-v5";
+const VERSION = "okeiko-v6";
 const SHELL = [
   "./",
   "./index.html",
