@@ -1,6 +1,6 @@
-﻿/* 縺翫￠縺・％ 窶・繧ｪ繝輔Λ繧､繝ｳ縺ｧ髢九￠繧九ｈ縺・↓縺吶ｋ縺溘ａ縺ｮ莉慕ｵ・∩
-   荳ｭ霄ｫ繧呈峩譁ｰ縺励◆縺ｨ縺阪・ VERSION 縺ｮ謨ｰ蟄励ｒ1縺､蠅励ｄ縺吶％縺ｨ */
-const VERSION = "okeiko-v4";
+﻿/* おけいこ — オフラインで開けるようにするための仕組み
+   中身を更新したときは VERSION の数字を1つ増やすこと */
+const VERSION = "okeiko-v5";
 const SHELL = [
   "./",
   "./index.html",
@@ -31,7 +31,7 @@ self.addEventListener("fetch", e => {
   const req = e.request;
   if(req.method !== "GET") return;
 
-  // 繝壹・繧ｸ譛ｬ菴薙・縲後∪縺壹ロ繝・ヨ縲√□繧√↑繧峨く繝｣繝・す繝･縲阪よ峩譁ｰ縺後☆縺仙ｱ翫￥繧医≧縺ｫ
+  // ページ本体は「まずネット、だめならキャッシュ」。更新がすぐ届くように
   if(req.mode === "navigate"){
     e.respondWith(
       fetch(req)
@@ -45,7 +45,8 @@ self.addEventListener("fetch", e => {
     return;
   }
 
-  // 縺昴ｌ莉･螟厄ｼ医い繧､繧ｳ繝ｳ繝ｻ繝輔か繝ｳ繝医↑縺ｩ・峨・縲後∪縺壹く繝｣繝・す繝･縲・  e.respondWith(
+  // それ以外（アイコン・フォントなど）は「まずキャッシュ」
+  e.respondWith(
     caches.match(req).then(hit => {
       if(hit) return hit;
       return fetch(req).then(res => {
